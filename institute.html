@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Institute vacancies | NIT IIT Jobs</title>
+  <meta name="description" content="View current non-teaching recruitment notices from an IIT or NIT.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html">NIT<span>IIT</span> Jobs</a>
+    <nav><a href="index.html#institutes">Institute directory</a><a href="index.html#all">All vacancies</a></nav>
+  </div></header>
+  <main class="wrap detail institute-page">
+    <p class="crumbs"><a href="index.html#institutes">Institute directory</a> / <span id="instType"></span></p>
+    <div class="institute-heading">
+      <span class="institute-mark large" id="instMark"></span>
+      <div><h1 id="instName">Loading institute...</h1><p class="lead" id="instState"></p></div>
+    </div>
+    <h2>Available non-teaching vacancies</h2>
+    <p class="count" id="instCount"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Institute</th><th>Post</th><th>Qualification</th><th>Posts</th><th>Last date</th><th></th></tr></thead>
+      <tbody id="instRows"><tr><td colspan="6">Loading...</td></tr></tbody>
+    </table></div>
+    <p class="empty" id="instEmpty" hidden>No current vacancies are listed for this institute. Check again later.</p>
+    <p class="back-link"><a href="index.html#institutes">← Back to all institutes</a></p>
+  </main>
+  <footer class="site-footer"><div class="wrap">&copy; <span id="year"></span> NIT IIT Jobs. Information is for guidance only.</div></footer>
+  <script src="config.js"></script><script src="data/vacancies.js"></script><script src="data/institutes.js"></script><script src="common.js"></script><script src="institute.js"></script>
+</body>
+</html>
