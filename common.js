@@ -116,15 +116,23 @@
 
   function load() {
     var url = (window.SHEET_CSV_URL || "").trim();
-    if (!url) return Promise.resolve(normalize((window.VACANCIES || []).slice()));
+    var fallback = normalize((window.VACANCIES || []).slice());
+    if (!url) return Promise.resolve(fallback);
     return fetch(url, { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("The vacancy sheet could not be reached (HTTP " + r.status + ").");
         return r.text();
       })
       .then(function (t) {
-        if (/^\s*<!doctype html|^\s*<html/i.test(t)) throw new Error("Google returned a web page instead of CSV. Check that the sheet is published as CSV.");
+        if (/^\\s*<!doctype html|^\\s*<html/i.test(t)) throw new Error("Google returned a web page instead of CSV. Check that the sheet is published as CSV.");
         return normalize(rowsToVacancies(parseCSV(t)));
+      })
+      .catch(function (error) {
+        if (fallback.length) {
+          console.warn("The Google Sheet could not be loaded. Showing local fallback vacancies.", error);
+          return fallback;
+        }
+        throw error;
       });
   }
 
