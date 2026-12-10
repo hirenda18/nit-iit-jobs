@@ -11,32 +11,25 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#">NIT<span>IIT</span> Jobs</a>
-      <nav>
-        <a href="#closing">Closing soon</a>
-        <a href="#all">All vacancies</a>
-        <a href="#about">About</a>
-      </nav>
+      <nav><a href="#institutes">Institutes</a><a href="#closing">Closing soon</a><a href="#all">All vacancies</a><a href="#about">About</a></nav>
     </div>
   </header>
-
-  <section class="hero">
-    <div class="wrap">
-      <h1>Non-teaching jobs at IITs and NITs, in one place</h1>
-      <p>Open vacancies, last dates and official notification links. Checked against the institute's own website.</p>
-      <div class="stats" id="stats"></div>
-    </div>
-  </section>
-
+  <section class="hero"><div class="wrap">
+    <h1>Non-teaching jobs at IITs and NITs, in one place</h1>
+    <p>Open vacancies, last dates and official notification links. Checked against the institute's own website.</p>
+    <div class="stats" id="stats"></div>
+  </div></section>
   <main class="wrap">
-    <div class="sample-banner" id="sampleBanner" hidden>
-      Showing <strong>sample data</strong> only. Replace the entries in <code>data/vacancies.js</code> with real, verified vacancies before publishing.
-    </div>
-
-    <section id="closing">
-      <h2>Closing soon <small>(next 7 days)</small></h2>
-      <div class="cards" id="closingCards"></div>
+    <div class="sample-banner" id="sampleBanner" hidden>Showing <strong>sample data</strong> only. Replace the entries in <code>data/vacancies.js</code> with real, verified vacancies before publishing.</div>
+    <section id="institutes" class="directory-section">
+      <div class="section-heading"><div><h2>Institute directory</h2><p class="section-intro">Browse all 31 NITs and 23 IITs, including institutes with no current openings.</p></div></div>
+      <div class="directory-tabs" role="tablist" aria-label="Institute type">
+        <button type="button" id="nitTab" class="directory-tab active" role="tab" aria-selected="true">NITs</button>
+        <button type="button" id="iitTab" class="directory-tab" role="tab" aria-selected="false">IITs</button>
+      </div>
+      <div class="institute-grid" id="instituteCards" aria-live="polite"></div>
     </section>
-
+    <section id="closing"><h2>Closing soon <small>(next 7 days)</small></h2><div class="cards" id="closingCards"></div></section>
     <section id="all">
       <h2>All vacancies</h2>
       <div class="filters">
@@ -44,38 +37,19 @@
         <select id="fType" aria-label="IIT or NIT"><option value="">IIT + NIT</option></select>
         <select id="fCategory" aria-label="Category"><option value="">All categories</option></select>
         <select id="fState" aria-label="State"><option value="">All states</option></select>
-        <select id="fSort" aria-label="Sort">
-          <option value="last">Last date (soonest)</option>
-          <option value="new">Newest first</option>
-        </select>
+        <select id="fSort" aria-label="Sort"><option value="last">Last date (soonest)</option><option value="new">Newest first</option></select>
         <label class="chk"><input type="checkbox" id="fHideClosed" checked> Hide closed</label>
       </div>
       <p class="count" id="count"></p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Institute</th><th>Post</th><th>Qualification</th><th>Posts</th><th>Last date</th><th></th></tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
+      <div class="table-wrap"><table><thead><tr><th>Institute</th><th>Post</th><th>Qualification</th><th>Posts</th><th>Last date</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
       <p class="empty" id="empty" hidden>No vacancies match your filters.</p>
     </section>
-
-    <section id="about" class="about">
-      <h2>About</h2>
+    <section id="about" class="about"><h2>About</h2>
       <p>This site collects non-teaching recruitment notices from IITs and NITs so candidates do not have to check every website.</p>
       <p><strong>Disclaimer:</strong> We are not affiliated with any IIT, NIT or government body. Details can change, so always read the official notification before applying. No genuine institute asks for money to give a job. Never pay anyone for a recruitment.</p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">&copy; <span id="year"></span> NIT IIT Jobs. Information is for guidance only.</div>
-  </footer>
-
-  <script src="config.js"></script>
-  <script src="data/vacancies.js"></script>
-  <script src="common.js"></script>
-  <script src="app.js"></script>
+  <footer class="site-footer"><div class="wrap">&copy; <span id="year"></span> NIT IIT Jobs. Information is for guidance only.</div></footer>
+  <script src="config.js"></script><script src="data/vacancies.js"></script><script src="data/institutes.js"></script><script src="common.js"></script><script src="directory.js"></script><script src="app.js"></script>
 </body>
 </html>
